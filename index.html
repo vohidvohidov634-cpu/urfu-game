@@ -1,10 +1,54 @@
 <!DOCTYPE html>
 <html lang="tg">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>URFU — Бозии Хона ва Tower Rush</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URFU Game</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#111827;color:white;text-align:center}
+h1{color:#facc15}
+#game{position:relative;width:95vw;max-width:500px;height:65vh;margin:auto;background:#1f2937;border:3px solid #facc15;border-radius:20px;overflow:hidden}
+#star{position:absolute;font-size:55px;cursor:pointer;user-select:none}
+button{background:#facc15;border:0;padding:12px 25px;border-radius:12px;font-size:18px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>⭐ URFU GAME ⭐</h1>
+<p>Ситораро пахш кун!</p>
+<h2>Хол: <span id="score">0</span> | Вақт: <span id="time">30</span></h2>
+<div id="game"><div id="star">⭐</div></div>
+<br>
+<button onclick="start()">▶ Сар кун</button>
+<script>
+let score=0,time=30,timer;
+const star=document.getElementById('star');
+const game=document.getElementById('game');
+function move(){
+ star.style.left=Math.random()*(game.clientWidth-70)+'px';
+ star.style.top=Math.random()*(game.clientHeight-70)+'px';
+}
+star.onclick=function(){
+ if(time<=0)return;
+ score++;
+ document.getElementById('score').textContent=score;
+ move();
+};
+function start(){
+ score=0;time=30;
+ document.getElementById('score').textContent=0;
+ document.getElementById('time').textContent=30;
+ move();
+ clearInterval(timer);
+ timer=setInterval(function(){
+  time--;
+  document.getElementById('time').textContent=time;
+  if(time<=0){
+   clearInterval(timer);
+   alert('Тамом! Холи шумо: '+score);
+  }
+ },1000);
+}
+move();
+</script>
+</body>
+</html>
